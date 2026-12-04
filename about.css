@@ -587,6 +587,10 @@ a {
     font-size: 16px;
 }
 
+.about-contact-form .terms a {
+    color: inherit;
+}
+
 /* BUTTON */
 .about-contact-form button {
     display: block;

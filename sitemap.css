@@ -1,0 +1,85 @@
+.sitemap-main {
+  width: min(100% - 48px, 1080px);
+  min-height: 65vh;
+  margin: 0 auto;
+  padding: 48px 0 70px;
+}
+
+.sitemap-main h1 {
+  margin: 0 0 34px;
+  color: #292929;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.sitemap-list,
+.sitemap-list ul {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.sitemap-list > li {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.sitemap-list ul {
+  gap: 5px;
+  margin: 8px 0 4px;
+  padding-left: 22px;
+  list-style: disc;
+}
+
+.sitemap-list ul ul {
+  margin-top: 6px;
+  padding-left: 20px;
+}
+
+.sitemap-list li {
+  color: #176fc1;
+}
+
+.sitemap-list a {
+  color: #176fc1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sitemap-list a:hover,
+.sitemap-list a:focus-visible {
+  color: #a51f18;
+}
+
+.sitemap-list details {
+  margin: 0;
+}
+
+.sitemap-list summary {
+  cursor: pointer;
+  list-style: disclosure-closed;
+}
+
+.sitemap-list details[open] > summary {
+  list-style: disclosure-open;
+}
+
+@media (max-width: 600px) {
+  .sitemap-main {
+    width: min(100% - 40px, 1080px);
+    padding: 36px 0 56px;
+  }
+
+  .sitemap-main h1 {
+    margin-bottom: 26px;
+  }
+
+  .sitemap-list > li {
+    font-size: 14px;
+  }
+}

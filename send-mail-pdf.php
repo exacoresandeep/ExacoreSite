@@ -56,8 +56,8 @@ if (!filter_var($workEmail, FILTER_VALIDATE_EMAIL)) {
 
 // PDF mapping
 $pdfFiles = array(
-    'hospital' => 'EXC_CaseStudy_SlowMonthEndClose_1.docx',
-    'healthcare' => 'EXC_CaseStudy_EBSImplementation_2.docx',
+    'hospital' => 'EXC_CaseStudy_SlowMonthEndClose_1.pdf',
+    'healthcare' => 'EXC_CaseStudy_EBSImplementation_2.pdf',
     'manufacturing' => 'manufacturing-case-study.docx'
 );
 

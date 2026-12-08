@@ -6,7 +6,7 @@
 }
 
 .sitemap-main h1 {
-  margin: 0 0 34px;
+  margin: 0 0 30px;
   color: #292929;
   font-size: clamp(32px, 4vw, 42px);
   font-weight: 500;
@@ -18,21 +18,21 @@
 .sitemap-list ul {
   display: grid;
   justify-items: start;
-  gap: 8px;
+  gap: 7px;
   margin: 0;
   padding-left: 0;
   list-style: none;
 }
 
 .sitemap-list > li {
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
 .sitemap-list ul {
-  gap: 5px;
+  gap: 4px;
   margin: 8px 0 4px;
-  padding-left: 22px;
+  padding-left: 20px;
   list-style: disc;
 }
 

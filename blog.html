@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
     content="Insights from Exacore on Oracle ERP, enterprise transformation and business technology.">
-  <title>Blog &amp; Insights | Exacore</title>
+  <title>Resources | Exacore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -17,13 +17,14 @@
   <main>
     <section class="blog-hero">
       <div class="blog-hero-content">
-        <p class="blog-eyebrow">EXACORE JOURNAL</p>
-        <h1>Ideas for a more<br><span>connected enterprise.</span></h1>
-        <p class="blog-hero-copy">Explore practical perspectives on Oracle technology, ERP transformation and the people
-          behind better business systems.</p>
-        <a class="blog-hero-link" href="#latest-insights">Explore insights <span aria-hidden="true">↓</span></a>
+        <h1>Resources</h1>
+        <p class="blog-hero-copy">Explore our blog for expert insights, industry trends, and actionable Oracle and enterprise technology guidance for digital transformation. Stay informed with thought leadership, success stories, and practical resources.</p>
       </div>
     </section>
+    <nav class="resources-tabs" aria-label="Resource categories">
+      <a class="resources-tab is-active" href="#latest-insights">Blogs</a>
+      <a class="resources-tab" href="#case-studies">Case Studies</a>
+    </nav>
     <section class="blog-insights" id="latest-insights">
       <div class="blog-section-heading">
         <div>
@@ -81,26 +82,80 @@
                 aria-hidden="true">↗</span></a>
           </div>
         </article>
-        <article class="blog-card">
-          <a class="blog-card-image" href="fusion-cloud-case-study-detail.html"
-            aria-label="Read how a growing enterprise succeeded with Oracle Fusion Cloud">
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
+      </div>
+    </section>
+    <section class="resources-case-studies" id="case-studies">
+      <div class="blog-section-heading">
+        <div>
+          <p class="blog-eyebrow">OUR WORK</p>
+          <h2>Case Studies</h2>
+        </div>
+      </div>
+      <div class="case-study-grid">
+        <article class="case-study-card">
+          <a class="case-study-image" href="hospital-case-study-detail.html">
+            <img src="images/hospital.png" alt="Hospital care team reviewing patient information together">
+          </a>
+          <div class="case-study-content">
+            <p class="blog-category">ORACLE EBS</p>
+            <h3><a href="hospital-case-study-detail.html">How a hospital group cut its Oracle EBS month-end close from 12 days to 6.</a></h3>
+            <p>An Oracle EBS health check tuned close-critical programs, reports and reconciliation processes.</p>
+            <a class="blog-read-link" href="hospital-case-study-detail.html">Know more <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="case-study-card">
+          <a class="case-study-image" href="automotive-case-study-detail.html">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+              alt="Manufacturing engineer reviewing production operations">
+          </a>
+          <div class="case-study-content">
+            <p class="blog-category">ORACLE EBS FINANCE &amp; SCM</p>
+            <h3><a href="automotive-case-study-detail.html">How an automotive manufacturer unified finance and supply chain in six months.</a></h3>
+            <p>A multi-plant Oracle EBS implementation connected inventory, procurement, production and finance.</p>
+            <a class="blog-read-link" href="automotive-case-study-detail.html">Know more <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="case-study-card">
+          <a class="case-study-image" href="fusion-cloud-case-study-detail.html">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
               alt="Business analytics dashboard representing connected finance and operations">
           </a>
-          <div class="blog-card-content">
+          <div class="case-study-content">
             <p class="blog-category">ORACLE FUSION CLOUD</p>
-            <h3><a href="fusion-cloud-case-study-detail.html">How We Helped a Growing Enterprise Succeed with Oracle
-                Fusion Cloud</a></h3>
-            <p>See how we brought finance, procurement and operations onto Oracle Fusion Cloud, from discovery and
-              implementation through go-live and ongoing managed services.</p>
-            <a class="blog-read-link" href="fusion-cloud-case-study-detail.html">Know more <span
-                aria-hidden="true">↗</span></a>
+            <h3><a href="fusion-cloud-case-study-detail.html">How a growing enterprise succeeded with Oracle Fusion Cloud.</a></h3>
+            <p>A phased ERP implementation brought finance, procurement and projects together, with managed services after go-live.</p>
+            <a class="blog-read-link" href="fusion-cloud-case-study-detail.html">Know more <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
     </section>
   </main>
+  <script>
+    const resourceTabs = document.querySelectorAll(".resources-tab");
+    const blogPanel = document.querySelector("#latest-insights");
+    const casePanel = document.querySelector("#case-studies");
+
+    function showResourcePanel(panelName) {
+      const showBlogs = panelName !== "case-studies";
+      blogPanel.hidden = !showBlogs;
+      casePanel.hidden = showBlogs;
+      resourceTabs.forEach(tab => {
+        const active = showBlogs ? tab.getAttribute("href") === "#latest-insights" : tab.getAttribute("href") === "#case-studies";
+        tab.classList.toggle("is-active", active);
+      });
+    }
+
+    resourceTabs.forEach(tab => {
+      tab.addEventListener("click", event => {
+        event.preventDefault();
+        const panelName = tab.getAttribute("href").slice(1);
+        showResourcePanel(panelName);
+        history.replaceState(null, "", `#${panelName}`);
+      });
+    });
+
+    showResourcePanel(window.location.hash.slice(1));
+  </script>
   <script src="header.js"></script>
   <script src="footer.js"></script>
 </body>

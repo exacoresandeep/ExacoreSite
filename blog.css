@@ -34,10 +34,10 @@ img {
 }
 
 .blog-hero {
-  min-height: 570px;
+  min-height: 235px;
   display: flex;
   align-items: center;
-  padding: 90px max(7vw, calc((100vw - 1240px) / 2));
+  padding: 68px max(7vw, calc((100vw - 1240px) / 2));
   color: #fff;
   background:
     linear-gradient(90deg, rgba(5, 7, 7, 0.88), rgba(5, 7, 7, 0.5) 58%, rgba(5, 7, 7, 0.28)),
@@ -65,7 +65,7 @@ img {
 }
 
 .blog-hero h1 {
-  font-size: clamp(48px, 7vw, 88px);
+  font-size: clamp(42px, 5vw, 64px);
   font-weight: 600;
   line-height: 0.98;
 }
@@ -78,6 +78,88 @@ img {
   max-width: 580px;
   margin: 24px 0 0;
   color: #e0dddd;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.resources-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  height: 68px;
+  border-bottom: 1px solid #ececec;
+  background: #fff;
+}
+
+.resources-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: #777;
+  font-size: 14px;
+}
+
+.resources-tab.is-active {
+  color: var(--blog-red);
+}
+
+.resources-tab.is-active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--blog-red);
+}
+
+.resources-case-studies {
+  width: min(1240px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 30px 0 110px;
+  scroll-margin-top: 100px;
+}
+
+.case-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.case-study-card {
+  overflow: hidden;
+  background: var(--blog-soft);
+}
+
+.case-study-image {
+  display: block;
+  height: 260px;
+  overflow: hidden;
+}
+
+.case-study-image img {
+  transition: transform 0.5s ease;
+}
+
+.case-study-card:hover .case-study-image img {
+  transform: scale(1.04);
+}
+
+.case-study-content {
+  padding: 28px;
+}
+
+.case-study-card h3 {
+  margin: 0;
+  font-family: Manrope, Inter, sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.case-study-content > p:not(.blog-category) {
+  margin: 14px 0 0;
+  color: var(--blog-muted);
   font-size: 16px;
   line-height: 1.8;
 }
@@ -792,8 +874,8 @@ img {
 
 @media (max-width: 760px) {
   .blog-hero {
-    min-height: 520px;
-    padding: 70px 32px;
+    min-height: 220px;
+    padding: 52px 32px;
   }
 
   .blog-insights {
@@ -810,6 +892,14 @@ img {
   }
 
   .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resources-case-studies {
+    width: min(100% - 40px, 600px);
+  }
+
+  .case-study-grid {
     grid-template-columns: 1fr;
   }
 
@@ -858,7 +948,7 @@ img {
 
 @media (max-width: 480px) {
   .blog-hero {
-    min-height: 460px;
+    min-height: 220px;
     padding: 60px 22px;
   }
 

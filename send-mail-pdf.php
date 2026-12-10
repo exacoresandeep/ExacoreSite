@@ -58,7 +58,8 @@ if (!filter_var($workEmail, FILTER_VALIDATE_EMAIL)) {
 $pdfFiles = array(
     'hospital' => 'EXC_CaseStudy_SlowMonthEndClose_1.pdf',
     'healthcare' => 'EXC_CaseStudy_EBSImplementation_2.pdf',
-    'manufacturing' => 'manufacturing-case-study.docx'
+    'manufacturing' => 'manufacturing-case-study.docx',
+    'oracle-fusion-finance-procurement' => 'Oracle_Fusion_Finance_and_Procurement_Case_Study.pdf'
 );
 
 // Validate PDF selection
